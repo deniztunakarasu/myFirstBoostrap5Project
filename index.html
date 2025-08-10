@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="css/bootstrap.min.css">
+    <link rel="canonical" href="https://getbootstrap.com/docs/5.3/examples/dropdowns/">
+
+
+    <style>
+        /* Navbar stil ayarları */
+        .navbar {
+            border-radius: 25px;
+            /* Oval görünüm için köşe yuvarlama */
+            padding: 10px 20px;
+            /* İçerik için boşluk */
+            margin: 20px;
+            /* Üstten boşluk */
+            transition: background-color 0.3s, opacity 0.3s;
+            /* Smooth transition */
+            background-color: rgba(25, 135, 84, 0);
+            /* Initial transparent */
+
+        }
+
+        .navbar.scrolled {
+            background-color: rgba(25, 135, 84, 0.75);
+            /* Background color after scroll */
+            opacity: 1;
+            /* Full opacity */
+        }
+
+        .navbar-nav .nav-link {
+            color: #fff;
+            /* Yazı rengi */
+        }
+
+        .navbar-nav .nav-link:hover {
+            color: #ffd700;
+            /* Hover rengi */
+        }
+
+        body {
+            padding-top: 100px;
+            /* Adjust based on navbar height */
+        }
+
+        .content {
+            height: 2000px;
+            /* Just for demonstration, to enable scrolling */
+            background: linear-gradient(to bottom, #f8f9fa, #e9ecef);
+        }
+    </style>
+
+    <style>
+        /* Navbar arka plan rengi ve opaklık ayarları */
+        /* Navbar arka plan rengi ve opaklık ayarları */
+        .navbar {
+            background-color: rgba(25, 135, 84, 0.75);
+            /* Yeşil renk ve %75 opaklık */
+        }
+
+        .navbar-nav .nav-link {
+            color: #fff;
+            /* Yazı rengi */
+        }
+
+        .navbar-nav .nav-link:hover {
+            color: #ffd700;
+            /* Hover rengi */
+        }
+
+        .navbar-brand {
+            display: flex;
+            align-items: center;
+            /* Dikey ortalama */
+        }
+
+        .navbar-nav {
+            flex-grow: 1;
+            /* Navbar içindeki öğelerin ortalanmasını sağlar */
+            justify-content: center;
+            /* Yatay ortalama */
+        }
+
+        /* Sayfa içeriği için üstten boşluk */
+        body {
+            padding-top: 100px;
+            /* Navbar yüksekliğine göre ayarlayın */
+        }
+    </style>
+
+
+    <!--Carousel Slider Buton Dengeleme-->
+    <style>
+        .carousel-control-prev,
+        .carousel-control-next {
+            width: 40px;
+            /* Buton genişliği */
+            height: 40px;
+            /* Buton yüksekliği */
+            background-color: rgba(0, 0, 0, 0.5);
+            /* Buton arka plan rengi */
+            border-radius: 50%;
+            /* Oval şekil */
+            position: absolute;
+            /* Butonları yerleştirmek için */
+            top: 50%;
+            /* Yükseklik olarak ortala */
+            transform: translateY(-50%);
+            /* Tam ortalamak için */
+            z-index: 1;
+            /* Üst sırada olmasını sağla */
+
+
+        }
+
+        .carousel-control-prev {
+            left: 10px;
+            /* Sol butonun konumu */
+        }
+
+        .carousel-control-next {
+            right: 10px;
+            /* Sağ butonun konumu */
+        }
+
+        .carousel-control-prev-icon,
+        .carousel-control-next-icon {
+            background-color: #fff;
+            /* Buton simgesi rengi */
+            width: 20px;
+            /* Simge genişliği */
+            height: 20px;
+            /* Simge yüksekliği */
+        }
+
+        .carousel-control-prev:hover,
+        .carousel-control-next:hover {
+            background-color: rgba(0, 0, 0, 0.7);
+            /* Hover durumu */
+        }
+
+        /* <!-- Kent Konseyi Yöneticileri Mesajı--> */
+
+        .card-img-top {
+            height: 200px;
+            /* İstediğiniz yükseklik */
+            width: 100%;
+            /* Genişliği %100 yaparak kartın genişliğine uydurur */
+            object-fit: cover;
+            /* Görselin orantılı bir şekilde kesilmesini sağlar */
+        }
+
+        .navbar-text-2 {
+            font-size: 24px;
+            /* Yazının boyutunu büyütüyoruz */
+            font-weight: bold;
+            /* Yazıyı kalın yapıyoruz */
+        }
+    </style>
+
+
+</head>
+
+<body>
+    <nav class="navbar navbar-expand-lg fixed-top mb-5">
+        <div class="container-fluid justify-content-center">
+            <!-- Logo -->
+            <a class="navbar-brand" href="index.html">
+                <img src="img/kentkonsey_logo1.png" alt="Bootstrap" width="100" height="80">
+            </a>
+            <span class="navbar-text-2 text-light">Milas Kent Konseyi</span>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+                data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false"
+                aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarSupportedContent">
+                <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                    <!-- ANASAYFA -->
+                    <li class="nav-item">
+                        <a class="nav-link" aria-current="page" href="index.html">Anasayfa</a>
+                    </li>
+                    <!-- KURUMSAL -->
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" id="dropdownKurumsal" role="button"
+                            data-bs-toggle="dropdown" aria-expanded="false">
+                            Kurumsal
+                        </a>
+                        <ul class="dropdown-menu" aria-labelledby="dropdownKurumsal">
+                            <li><a class="dropdown-item text-align-left" href="mkkbaskani.html">MKK Başkanı</a></li>
+                            <li><a class="dropdown-item border-top text-align-left"
+                                    href="kentkonseyyonetmelik.html">Kent Konseyi Yönetmeliği</a></li>
+                        </ul>
+                    </li>
+                    <!-- Çalışma Grupları -->
+                    <li class="nav-item">
+                        <a class="nav-link" aria-current="page" href="calismagruplari.html">Çalışma Grupları</a>
+                    </li>
+                    <!-- Haberler -->
+                    <li class="nav-item">
+                        <a class="nav-link" aria-current="page" href="haberler.html">Haberler</a>
+                    </li>
+                    <!-- Hakkımızda -->
+                    <li class="nav-item">
+                        <a class="nav-link" aria-current="page" href="hakkimizda.html">Hakkımızda</a>
+                    </li>
+                    <!-- İletişim -->
+                    <li class="nav-item">
+                        <a class="nav-link" aria-current="page" href="iletisim.html">İletişim</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+
+
+    <div class="container-fluid px-0 mt-5">
+        <div id="mainCarousel" class="carousel slide" data-bs-ride="carousel">
+            <div class="carousel-indicators">
+                <button type="button" data-bs-target="#mainCarousel" data-bs-slide-to="0" class="active"></button>
+                <button type="button" data-bs-target="#mainCarousel" data-bs-slide-to="1"></button>
+                <button type="button" data-bs-target="#mainCarousel" data-bs-slide-to="2"></button>
+            </div>
+            <div class="carousel-inner">
+                <!-- Slide 1 -->
+                <div class="carousel-item active">
+                    <img src="img/slider1.jpeg" class="d-block w-100" alt="...">
+                    <div class="carousel-caption">
+                        <h2>Kent Konseyi Genel Kurul Toplantısı</h2>
+                        <p>Milas Kent Konseyi'nin 2024 yılı ilk genel kurul toplantısında önemli kararlar alındı.</p>
+                        <a href="haber-detay.html?id=1" class="btn btn-success">Devamını Oku</a>
+                    </div>
+                </div>
+                <!-- Slide 2 -->
+                <div class="carousel-item">
+                    <img src="img/slider2.jpeg" class="d-block w-100" alt="...">
+                    <div class="carousel-caption">
+                        <h2>Çevre Komisyonu Toplantısı</h2>
+                        <p>Kent Konseyi Çevre Komisyonu, çevre sorunlarına yönelik çözüm önerileri geliştirdi.</p>
+                        <a href="haber-detay.html?id=2" class="btn btn-success">Devamını Oku</a>
+                    </div>
+                </div>
+                <!-- Slide 3 -->
+                <div class="carousel-item">
+                    <img src="img/slider-3.png" class="d-block w-100" alt="...">
+                    <div class="carousel-caption">
+                        <h2>Gençlik Meclisi Etkinliği</h2>
+                        <p>Gençlik Meclisi üyeleri, sosyal sorumluluk projesi kapsamında bir araya geldi.</p>
+                        <a href="haber-detay.html?id=3" class="btn btn-success">Devamını Oku</a>
+                    </div>
+                </div>
+            </div>
+            <button class="carousel-control-prev" type="button" data-bs-target="#mainCarousel" data-bs-slide="prev">
+                <span class="carousel-control-prev-icon"></span>
+            </button>
+            <button class="carousel-control-next" type="button" data-bs-target="#mainCarousel" data-bs-slide="next">
+                <span class="carousel-control-next-icon"></span>
+            </button>
+        </div>
+    </div>
+
+    <hr class="my-5">
+
+
+
+
+    <!--Kent Konseyi-->
+
+    <div class="container">
+
+        <!-- Haberler -->
+
+        <div class="container mt-5">
+            <h2 class="text-center mt-3 mb-3">Haberler</h2>
+            <div class="row">
+                <!-- 4. Haber -->
+                <div class="col-md-4 mb-4">
+                    <div class="card">
+                        <img src="img/slider1.jpeg" class="card-img-top" alt="...">
+                        <div class="card-body">
+                            <h5 class="card-title">Kadın Meclisi Toplantısı</h5>
+                            <p class="card-text">Kadın Meclisi üyeleri, kent yaşamında kadınların rolünü güçlendirmek
+                                için bir araya geldi...</p>
+                            <a href="haber-detay.html?id=4" class="btn btn-success">Devamını Oku</a>
+                        </div>
+                    </div>
+                </div>
+                <!-- 5. Haber -->
+                <div class="col-md-4 mb-4">
+                    <div class="card">
+                        <img src="img/slider2.jpeg" class="card-img-top" alt="...">
+                        <div class="card-body">
+                            <h5 class="card-title">Engelli Meclisi Buluşması</h5>
+                            <p class="card-text">Engelli Meclisi, kent genelinde erişilebilirlik çalışmalarını
+                                değerlendirdi...</p>
+                            <a href="haber-detay.html?id=5" class="btn btn-success">Devamını Oku</a>
+                        </div>
+                    </div>
+                </div>
+                <!-- 6. Haber -->
+                <div class="col-md-4 mb-4">
+                    <div class="card">
+                        <img src="img/slider3.jpeg" class="card-img-top" alt="...">
+                        <div class="card-body">
+                            <h5 class="card-title">Kültür Sanat Komisyonu Etkinliği</h5>
+                            <p class="card-text">Kültür Sanat Komisyonu, kent kültürünü yaşatmak için yeni projeler
+                                başlattı...</p>
+                            <a href="haber-detay.html?id=6" class="btn btn-success">Devamını Oku</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- AÇIKLAMA  -->
+    <div class="container mt-5 mb-5">
+        <h3 class="text-center mt-1">Açıklama</h3>
+        <p>Milas Kent Konseyi, demokratik katılımın güçlendirilmesi, sürdürülebilir kalkınmanın sağlanması ve toplumun
+            tüm kesimlerinin yerel yönetim sürecine etkin bir şekilde dahil edilmesi amacıyla faaliyet göstermektedir.
+
+            Konsey, Milas’ın tarihi, kültürel ve doğal değerlerini koruyarak, sosyal, kültürel ve ekonomik alanlarda
+            toplumsal gelişimi destekleyen projeler üretmekte ve bu projelerin hayata geçirilmesi için yerel yönetim,
+            sivil toplum kuruluşları ve vatandaşlarla iş birliği içerisinde hareket etmektedir.
+
+            Milas Kent Konseyi, yerel halkın ihtiyaçlarını ön planda tutarak, ortak akıl ve katılımcı yönetim anlayışı
+            ile Milas’ın yaşam kalitesini yükseltmeyi hedeflemektedir.
+        </p>
+    </div>
+
+
+    <div class="container">
+        <div class="row my-5">
+            <div class="col-sm my-3 mt-3">
+                <div class="card">
+                    <div class="card-header">
+                        İletişim
+                    </div>
+                    <ul class="list-group list-group-flush">
+                        <li class="list-group-item"><a href="https://www.instagram.com/milaskentkonseyi/"
+                                target="_blank">Instagram</a></li>
+                        <li class="list-group-item" icon-facebook>
+                            <a href="https://www.facebook.com/milaskentkonseyi/?locale=tr_TR" target="_blank">Facebook
+                            </a>
+                        </li>
+                        <li class="list-group-item">LinkedIn</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="col-sm-12 col-md-8 col-lg-8 mt-4">
+                <div class="card">
+                    <div class="card-header">
+                        Quote
+                    </div>
+                    <div class="card-body">
+                        <blockquote class="blockquote mb-0">
+                            <p>önce kendim sonra kentim.</p>
+                            <footer class="blockquote-footer">Farazi <cite title="Source Title">unknown</cite>
+                            </footer>
+                        </blockquote>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    <footer class="bg-dark text-white text-center py-4">
+        <div class="container">
+            <p class="mb-2">© 2025 Milas Kent Konseyi. Tüm Hakları Saklıdır.</p>
+            <div class="d-flex justify-content-center">
+                <a href="#" class="text-white mx-2 text-decoration-none">Hakkımızda</a>
+                <a href="#" class="text-white mx-2 text-decoration-none">İletişim</a>
+                <a href="#" class="text-white mx-2 text-decoration-none">Gizlilik</a>
+            </div>
+        </div>
+    </footer>
+
+
+
+
+    <!-- <script>
+        // JavaScript to handle scroll event
+        window.addEventListener('scroll', function () {
+            const navbar = document.querySelector('.navbar');
+            const scrollPosition = window.scrollY;
+
+            if (scrollPosition > 50) { // Adjust this value as needed
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+    </script> -->
+
+
+
+
+    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.8/dist/umd/popper.min.js"
+        integrity="sha384-I7E8VVD/ismYTF4hNIPjVp/Zjvgyol6VFvRkX/vR+Vc4jQkC+hVqc2pM8ODewa9r"
+        crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.min.js"
+        integrity="sha384-0pUGZvbkm6XF6gxjEnlmuGrJXVbNuzT9qBBavbLwCsOGabYfZo0T0to5eqruptLy"
+        crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz"
+        crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    <style>
+        .carousel-caption {
+            background: rgba(0, 0, 0, 0.5);
+            border-radius: 10px;
+            padding: 20px;
+        }
+
+        .carousel-item a {
+            text-decoration: none;
+            color: white;
+        }
+
+        .carousel-item a:hover .carousel-caption {
+            background: rgba(0, 0, 0, 0.7);
+        }
+    </style>
+
+    <style>
+        #mainCarousel {
+            margin-top: 80px;
+            /* Navbar'ın altına gelecek şekilde ayarlayın */
+        }
+
+        .carousel-item {
+            height: 500px;
+            /* Slider yüksekliğini azalttık */
+        }
+
+        .carousel-item img {
+            height: 100%;
+            width: 100%;
+            object-fit: cover;
+            filter: brightness(0.8);
+        }
+
+        .carousel-caption {
+            background: rgba(0, 0, 0, 0.5);
+            bottom: 20px;
+            /* Alt kısma yakın olsun */
+            left: 50%;
+            transform: translateX(-50%);
+            max-width: 800px;
+            /* Maksimum genişlik */
+            width: 90%;
+            /* Responsive için */
+            padding: 20px;
+            border-radius: 8px;
+        }
+
+        .carousel-caption h2 {
+            font-size: 2rem;
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+        }
+
+        .carousel-caption p {
+            font-size: 1.1rem;
+            margin-bottom: 1rem;
+            text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.5);
+        }
+
+        .carousel-control-prev,
+        .carousel-control-next {
+            width: 40px;
+            height: 40px;
+            background-color: rgba(25, 135, 84, 0.7);
+            border-radius: 50%;
+            top: 50%;
+            transform: translateY(-50%);
+            opacity: 0.8;
+        }
+
+        .carousel-control-prev {
+            left: 20px;
+        }
+
+        .carousel-control-next {
+            right: 20px;
+        }
+
+        .carousel-indicators {
+            bottom: 10px;
+        }
+
+        @media (max-width: 768px) {
+            .carousel-item {
+                height: 300px;
+            }
+
+            .carousel-caption {
+                padding: 15px;
+            }
+
+            .carousel-caption h2 {
+                font-size: 1.5rem;
+            }
+
+            .carousel-caption p {
+                font-size: 1rem;
+                margin-bottom: 0.5rem;
+            }
+
+            .carousel-caption .btn {
+                padding: 5px 15px;
+                font-size: 0.9rem;
+            }
+        }
+    </style>
+
+</body>
+
+</html>

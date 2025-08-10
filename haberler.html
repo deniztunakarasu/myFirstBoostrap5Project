@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <link rel="stylesheet" href="css/bootstrap.min.css">
+    <link rel="canonical" href="https://getbootstrap.com/docs/5.3/examples/dropdowns/">
+    <style>
+        /* Navbar stil ayarları */
+        .navbar {
+            border-radius: 25px;
+            /* Oval görünüm için köşe yuvarlama */
+            padding: 10px 20px;
+            /* İçerik için boşluk */
+            margin: 20px;
+            /* Üstten boşluk */
+            transition: background-color 0.3s, opacity 0.3s;
+            /* Smooth transition */
+            background-color: rgba(25, 135, 84, 0);
+            /* Initial transparent */
+
+        }
+
+        .navbar.scrolled {
+            background-color: rgba(25, 135, 84, 0.75);
+            /* Background color after scroll */
+            opacity: 1;
+            /* Full opacity */
+        }
+
+        .navbar-nav .nav-link {
+            color: #fff;
+            /* Yazı rengi */
+        }
+
+        .navbar-nav .nav-link:hover {
+            color: #ffd700;
+            /* Hover rengi */
+        }
+
+        body {
+            padding-top: 100px;
+            /* Adjust based on navbar height */
+        }
+
+        .content {
+            height: 2000px;
+            /* Just for demonstration, to enable scrolling */
+            background: linear-gradient(to bottom, #f8f9fa, #e9ecef);
+        }
+    </style>
+
+    <style>
+        /* Navbar arka plan rengi ve opaklık ayarları */
+        /* Navbar arka plan rengi ve opaklık ayarları */
+        .navbar {
+            background-color: rgba(25, 135, 84, 0.75);
+            /* Yeşil renk ve %75 opaklık */
+        }
+
+        .navbar-nav .nav-link {
+            color: #fff;
+            /* Yazı rengi */
+        }
+
+        .navbar-nav .nav-link:hover {
+            color: #ffd700;
+            /* Hover rengi */
+        }
+
+        .navbar-brand {
+            display: flex;
+            align-items: center;
+            /* Dikey ortalama */
+        }
+
+        .navbar-nav {
+            flex-grow: 1;
+            /* Navbar içindeki öğelerin ortalanmasını sağlar */
+            justify-content: center;
+            /* Yatay ortalama */
+        }
+
+        /* Sayfa içeriği için üstten boşluk */
+        body {
+            padding-top: 100px;
+            /* Navbar yüksekliğine göre ayarlayın */
+        }
+    </style>
+
+
+    <!--Carousel Slider Buton Dengeleme-->
+    <style>
+        .carousel-control-prev,
+        .carousel-control-next {
+            width: 40px;
+            /* Buton genişliği */
+            height: 40px;
+            /* Buton yüksekliği */
+            background-color: rgba(0, 0, 0, 0.5);
+            /* Buton arka plan rengi */
+            border-radius: 50%;
+            /* Oval şekil */
+            position: absolute;
+            /* Butonları yerleştirmek için */
+            top: 50%;
+            /* Yükseklik olarak ortala */
+            transform: translateY(-50%);
+            /* Tam ortalamak için */
+            z-index: 1;
+            /* Üst sırada olmasını sağla */
+
+
+        }
+
+        .carousel-control-prev {
+            left: 10px;
+            /* Sol butonun konumu */
+        }
+
+        .carousel-control-next {
+            right: 10px;
+            /* Sağ butonun konumu */
+        }
+
+        .carousel-control-prev-icon,
+        .carousel-control-next-icon {
+            background-color: #fff;
+            /* Buton simgesi rengi */
+            width: 20px;
+            /* Simge genişliği */
+            height: 20px;
+            /* Simge yüksekliği */
+        }
+
+        .carousel-control-prev:hover,
+        .carousel-control-next:hover {
+            background-color: rgba(0, 0, 0, 0.7);
+            /* Hover durumu */
+        }
+
+        /* <!-- Kent Konseyi Yöneticileri Mesajı--> */
+
+        .card-img-top {
+            height: 200px;
+            /* İstediğiniz yükseklik */
+            width: 100%;
+            /* Genişliği %100 yaparak kartın genişliğine uydurur */
+            object-fit: cover;
+            /* Görselin orantılı bir şekilde kesilmesini sağlar */
+        }
+
+        .navbar-text-2 {
+            font-size: 24px;
+            /* Yazının boyutunu büyütüyoruz */
+            font-weight: bold;
+            /* Yazıyı kalın yapıyoruz */
+        }
+    </style>
+
+    <style>
+        .news-card {
+            transition: all 0.3s ease;
+            border: none;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+            margin-bottom: 2rem;
+        }
+
+        .news-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+        }
+
+        .news-img-container {
+            height: 250px;
+            overflow: hidden;
+        }
+
+        .news-img-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.3s ease;
+        }
+
+        .news-card:hover .news-img-container img {
+            transform: scale(1.05);
+        }
+
+        .news-date {
+            color: #6c757d;
+            font-size: 0.9rem;
+        }
+
+        .news-category {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            background-color: rgba(25, 135, 84, 0.9);
+            color: white;
+            padding: 0.3rem 1rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+        }
+
+        .search-box {
+            background: #f8f9fa;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.05);
+        }
+
+        .category-badge {
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .category-badge:hover {
+            background-color: #198754 !important;
+            color: white !important;
+        }
+    </style>
+
+
+
+
+
+
+
+</head>
+
+<body>
+    <!------------------------------ N A V B A R ---------------------------------------------------------- -->
+    <nav class="navbar navbar-expand-lg fixed-top mb-5">
+        <div class="container-fluid justify-content-center">
+            <!-- Logo -->
+            <a class="navbar-brand" href="index.html">
+                <img src="img/kentkonsey_logo1.png" alt="Bootstrap" width="100" height="80">
+            </a>
+            <span class="navbar-text-2 text-light">Milas Kent Konseyi</span>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+                data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false"
+                aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarSupportedContent">
+                <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                    <li class="nav-item">
+                        <a class="nav-link" aria-current="page" href="index.html">Anasayfa</a>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" id="dropdownKurumsal" role="button"
+                            data-bs-toggle="dropdown" aria-expanded="false">
+                            Kurumsal
+                        </a>
+                        <ul class="dropdown-menu" aria-labelledby="dropdownKurumsal">
+                            <li><a class="dropdown-item text-align-left" href="mkkbaskani.html">MKK Başkanı</a></li>
+                            <li><a class="dropdown-item border-top text-align-left" href="kentkonseyyonetmelik.html">Kent Konseyi Yönetmeliği</a></li>
+                        </ul>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" aria-current="page" href="calismagruplari.html">Çalışma Grupları</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" aria-current="page" href="haberler.html">Haberler</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" aria-current="page" href="hakkimizda.html">Hakkımızda</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" aria-current="page" href="iletisim.html">İletişim</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mt-5">
+        <!-- Arama ve Filtreleme Bölümü -->
+        <div class="search-box mb-5">
+            <div class="row">
+                <div class="col-md-6 mb-3 mb-md-0">
+                    <input type="text" class="form-control" placeholder="Haberlerde ara...">
+                </div>
+                <div class="col-md-6">
+                    <div class="d-flex gap-2 flex-wrap">
+                        <span class="badge rounded-pill bg-light text-dark category-badge">Tüm Haberler</span>
+                        <span class="badge rounded-pill bg-light text-dark category-badge">Duyurular</span>
+                        <span class="badge rounded-pill bg-light text-dark category-badge">Etkinlikler</span>
+                        <span class="badge rounded-pill bg-light text-dark category-badge">Projeler</span>
+                        <span class="badge rounded-pill bg-light text-dark category-badge">Basın</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Haberler Grid -->
+        <div class="row">
+            <!-- Haber 1 -->
+            <div class="col-lg-6 mb-4">
+                <div class="card news-card">
+                    <div class="news-img-container">
+                        <img src="img/kentkonsey_logo1.png" alt="Haber Görseli">
+                        <span class="news-category">Etkinlik</span>
+                    </div>
+                    <div class="card-body">
+                        <div class="d-flex align-items-center mb-2">
+                            <i class="bi bi-calendar3 me-2"></i>
+                            <span class="news-date">15 Mart 2024</span>
+                        </div>
+                        <h5 class="card-title">Kent Konseyi Genel Kurul Toplantısı Gerçekleştirildi</h5>
+                        <p class="card-text">Milas Kent Konseyi'nin 2024 yılı ilk genel kurul toplantısında önemli kararlar alındı. Kentimizin geleceğini şekillendirecek projeler masaya yatırıldı...</p>
+                        <a href="haber-detay.html?id=1" class="btn btn-outline-success">Devamını Oku</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Haber 2 -->
+            <div class="col-lg-6 mb-4">
+                <div class="card news-card">
+                    <div class="news-img-container">
+                        <img src="img/slider1.jpeg" alt="Haber Görseli">
+                        <span class="news-category">Proje</span>
+                    </div>
+                    <div class="card-body">
+                        <div class="d-flex align-items-center mb-2">
+                            <i class="bi bi-calendar3 me-2"></i>
+                            <span class="news-date">12 Mart 2024</span>
+                        </div>
+                        <h5 class="card-title">Sürdürülebilir Çevre Projesi Başlatıldı</h5>
+                        <p class="card-text">Kent Konseyi öncülüğünde başlatılan "Yeşil Milas" projesi kapsamında ilk fidanlar toprakla buluştu. Proje ile 1000 yeni ağaç dikilmesi hedefleniyor...</p>
+                        <a href="haber-detay.html?id=2" class="btn btn-outline-success">Devamını Oku</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Haber 3 -->
+            <div class="col-lg-6 mb-4">
+                <div class="card news-card">
+                    <div class="news-img-container">
+                        <img src="img/slider2.jpeg" alt="Haber Görseli">
+                        <span class="news-category">Duyuru</span>
+                    </div>
+                    <div class="card-body">
+                        <div class="d-flex align-items-center mb-2">
+                            <i class="bi bi-calendar3 me-2"></i>
+                            <span class="news-date">10 Mart 2024</span>
+                        </div>
+                        <h5 class="card-title">Gençlik Meclisi Üye Alımları Başladı</h5>
+                        <p class="card-text">Milas Kent Konseyi Gençlik Meclisi yeni dönem üye alımlarına başladı. 15-25 yaş arası gençlerimiz başvurularını online olarak yapabilirler...</p>
+                        <a href="haber-detay.html?id=3" class="btn btn-outline-success">Devamını Oku</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Haber 4 -->
+            <div class="col-lg-6 mb-4">
+                <div class="card news-card">
+                    <div class="news-img-container">
+                        <img src="img/slider3.jpeg" alt="Haber Görseli">
+                        <span class="news-category">Basın</span>
+                    </div>
+                    <div class="card-body">
+                        <div class="d-flex align-items-center mb-2">
+                            <i class="bi bi-calendar3 me-2"></i>
+                            <span class="news-date">8 Mart 2024</span>
+                        </div>
+                        <h5 class="card-title">8 Mart Dünya Kadınlar Günü Etkinliği</h5>
+                        <p class="card-text">Kent Konseyi Kadın Meclisi tarafından düzenlenen etkinlikte, kentimizin önde gelen kadın girişimcileri deneyimlerini paylaştı...</p>
+                        <a href="haber-detay.html?id=4" class="btn btn-outline-success">Devamını Oku</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Sayfalama -->
+        <nav aria-label="Haberler sayfalama" class="mt-4">
+            <ul class="pagination justify-content-center">
+                <li class="page-item disabled">
+                    <a class="page-link" href="#" tabindex="-1">Önceki</a>
+                </li>
+                <li class="page-item active"><a class="page-link" href="#">1</a></li>
+                <li class="page-item"><a class="page-link" href="#">2</a></li>
+                <li class="page-item"><a class="page-link" href="#">3</a></li>
+                <li class="page-item">
+                    <a class="page-link" href="#">Sonraki</a>
+                </li>
+            </ul>
+        </nav>
+    </div>
+
+    <!------------------------------ F O O T E R ---------------------------------------------------------- -->
+    <footer class="bg-dark text-white text-center py-4">
+        <div class="container">
+            <p class="mb-2">© 2025 Milas Kent Konseyi. Tüm Hakları Saklıdır.</p>
+            <div class="d-flex justify-content-center">
+                <a href="#" class="text-white mx-2 text-decoration-none">Hakkımızda</a>
+                <a href="#" class="text-white mx-2 text-decoration-none">İletişim</a>
+                <a href="#" class="text-white mx-2 text-decoration-none">Gizlilik</a>
+            </div>
+        </div>
+    </footer>
+
+
+
+
+    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.8/dist/umd/popper.min.js"
+        integrity="sha384-I7E8VVD/ismYTF4hNIPjVp/Zjvgyol6VFvRkX/vR+Vc4jQkC+hVqc2pM8ODewa9r"
+        crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.min.js"
+        integrity="sha384-0pUGZvbkm6XF6gxjEnlmuGrJXVbNuzT9qBBavbLwCsOGabYfZo0T0to5eqruptLy"
+        crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz"
+        crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+
+</html>

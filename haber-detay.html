@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Haber Detay - Milas Kent Konseyi</title>
+    <link rel="stylesheet" href="css/bootstrap.min.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css" rel="stylesheet">
+    <style>
+        /* Navbar stil ayarları */
+        .navbar {
+            border-radius: 25px;
+            padding: 10px 20px;
+            margin: 20px;
+            transition: background-color 0.3s, opacity 0.3s;
+            background-color: rgba(25, 135, 84, 0.75);
+            z-index: 1030;
+        }
+
+        .navbar-nav .nav-link {
+            color: #fff;
+        }
+
+        .navbar-nav .nav-link:hover {
+            color: #ffd700;
+        }
+
+        .navbar-brand {
+            display: flex;
+            align-items: center;
+        }
+
+        .navbar-nav {
+            flex-grow: 1;
+            justify-content: center;
+        }
+
+        .navbar-text-2 {
+            font-size: 24px;
+            font-weight: bold;
+            color: #fff;
+        }
+
+        body {
+            padding-top: 100px;
+        }
+
+        /* Haber detay stil ayarları */
+        .news-image {
+            width: 100%;
+            max-height: 500px;
+            object-fit: cover;
+            border-radius: 10px;
+        }
+
+        .news-date {
+            color: #6c757d;
+            font-size: 0.9rem;
+        }
+
+        .news-content {
+            line-height: 1.8;
+        }
+
+        .share-buttons {
+            margin-top: 2rem;
+            padding-top: 1rem;
+            border-top: 1px solid #dee2e6;
+        }
+
+        .share-buttons a {
+            color: #198754;
+            text-decoration: none;
+            margin-right: 1rem;
+        }
+
+        .share-buttons a:hover {
+            color: #0d6efd;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Navbar (diğer sayfalardaki ile aynı) -->
+    <nav class="navbar navbar-expand-lg fixed-top mb-5">
+        <!-- Navbar içeriği buraya -->
+        <div class="collapse navbar-collapse" id="navbarSupportedContent">
+            <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                <!-- ANASAYFA -->
+                <li class="nav-item">
+                    <a class="nav-link" aria-current="page" href="index.html">Anasayfa</a>
+                </li>
+                <!-- KURUMSAL -->
+                <li class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle" href="#" id="dropdownKurumsal" role="button"
+                        data-bs-toggle="dropdown" aria-expanded="false">
+                        Kurumsal
+                    </a>
+                    <ul class="dropdown-menu" aria-labelledby="dropdownKurumsal">
+                        <li><a class="dropdown-item text-align-left" href="mkkbaskani.html">MKK Başkanı</a></li>
+                        <li><a class="dropdown-item border-top text-align-left" href="kentkonseyyonetmelik.html">Kent Konseyi Yönetmeliği</a></li>
+                    </ul>
+                </li>
+                <!-- Çalışma Grupları -->
+                <li class="nav-item">
+                    <a class="nav-link" aria-current="page" href="calismagruplari.html">Çalışma Grupları</a>
+                </li>
+                <!-- Haberler -->
+                <li class="nav-item">
+                    <a class="nav-link" aria-current="page" href="haberler.html">Haberler</a>
+                </li>
+                <!-- Hakkımızda -->
+                <li class="nav-item">
+                    <a class="nav-link" aria-current="page" href="hakkimizda.html">Hakkımızda</a>
+                </li>
+                <!-- İletişim -->
+                <li class="nav-item">
+                    <a class="nav-link" aria-current="page" href="iletisim.html">İletişim</a>
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Haber Detay İçeriği -->
+    <div class="container mt-5">
+        <div class="row">
+            <div class="col-lg-8 mx-auto">
+                <nav aria-label="breadcrumb">
+                    <ol class="breadcrumb">
+                        <li class="breadcrumb-item"><a href="index.html" class="text-success">Anasayfa</a></li>
+                        <li class="breadcrumb-item"><a href="haberler.html" class="text-success">Haberler</a></li>
+                        <li class="breadcrumb-item active" aria-current="page">Haber Başlığı</li>
+                    </ol>
+                </nav>
+
+                <article>
+                    <h1 class="mb-4">Haber Başlığı</h1>
+                    <div class="news-date mb-3">
+                        <i class="bi bi-calendar3"></i> 
+                        <span>15 Mart 2024</span>
+                    </div>
+                    <img src="img/slider1.jpeg" alt="Haber Görseli" class="news-image mb-4">
+                    
+                    <div class="news-content">
+                        <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.</p>
+                        
+                        <p>Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.</p>
+                        
+                        <p>Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium, totam rem aperiam, eaque ipsa quae ab illo inventore veritatis et quasi architecto beatae vitae dicta sunt explicabo.</p>
+                    </div>
+
+                    <div class="share-buttons">
+                        <h5 class="mb-3">Bu Haberi Paylaş</h5>
+                        <a href="#" class="share-link">
+                            <i class="bi bi-facebook"></i> Facebook
+                        </a>
+                        <a href="#" class="share-link">
+                            <i class="bi bi-twitter"></i> Twitter
+                        </a>
+                        <a href="#" class="share-link">
+                            <i class="bi bi-whatsapp"></i> WhatsApp
+                        </a>
+                        <a href="#" class="share-link">
+                            <i class="bi bi-linkedin"></i> LinkedIn
+                        </a>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-white text-center py-4 mt-5">
+        <div class="container">
+            <p class="mb-2">© 2024 Milas Kent Konseyi. Tüm Hakları Saklıdır.</p>
+            <div class="d-flex justify-content-center">
+                <a href="#" class="text-white mx-2 text-decoration-none">Hakkımızda</a>
+                <a href="#" class="text-white mx-2 text-decoration-none">İletişim</a>
+                <a href="#" class="text-white mx-2 text-decoration-none">Gizlilik</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.8/dist/umd/popper.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+    // Haber detay sayfasına ekleyebilirsiniz
+    document.addEventListener('DOMContentLoaded', function() {
+        // URL'den haber ID'sini al
+        const urlParams = new URLSearchParams(window.location.search);
+        const haberId = urlParams.get('id');
+        
+        // Haber verilerini bir objede tutabilirsiniz
+        const haberler = {
+            1: {
+                baslik: "Kent Konseyi Genel Kurul Toplantısı Gerçekleştirildi",
+                tarih: "15 Mart 2024",
+                resim: "img/kentkonsey_logo1.png",
+                icerik: "Milas Kent Konseyi'nin 2024 yılı ilk genel kurul toplantısında önemli kararlar alındı. Kentimizin geleceğini şekillendirecek projeler masaya yatırıldı. Toplantıda alınan kararlar ve gelecek dönem planlamaları detaylı olarak görüşüldü..."
+            },
+            2: {
+                baslik: "Sürdürülebilir Çevre Projesi Başlatıldı",
+                tarih: "12 Mart 2024",
+                resim: "img/slider1.jpeg",
+                icerik: "Kent Konseyi öncülüğünde başlatılan 'Yeşil Milas' projesi kapsamında ilk fidanlar toprakla buluştu. Proje ile 1000 yeni ağaç dikilmesi hedefleniyor. Bu proje kapsamında kent genelinde yeşil alanların artırılması ve çevre bilincinin geliştirilmesi amaçlanıyor..."
+            },
+            3: {
+                baslik: "Gençlik Meclisi Üye Alımları Başladı",
+                tarih: "10 Mart 2024",
+                resim: "img/slider2.jpeg",
+                icerik: "Milas Kent Konseyi Gençlik Meclisi yeni dönem üye alımlarına başladı. 15-25 yaş arası gençlerimiz başvurularını online olarak yapabilirler. Gençlik Meclisi, gençlerin kent yönetimine aktif katılımını sağlamak ve projeler geliştirmek için çalışmalar yürütüyor..."
+            },
+            4: {
+                baslik: "8 Mart Dünya Kadınlar Günü Etkinliği",
+                tarih: "8 Mart 2024",
+                resim: "img/slider3.jpeg",
+                icerik: "Kent Konseyi Kadın Meclisi tarafından düzenlenen etkinlikte, kentimizin önde gelen kadın girişimcileri deneyimlerini paylaştı. Etkinlikte kadınların iş hayatında karşılaştığı zorluklar ve çözüm önerileri tartışıldı..."
+            }
+        };
+        
+        // Haber detaylarını sayfaya yükle
+        if (haberler[haberId]) {
+            const haber = haberler[haberId];
+            document.querySelector('h1').textContent = haber.baslik;
+            document.querySelector('.news-date span').textContent = haber.tarih;
+            document.querySelector('.news-image').src = haber.resim;
+            document.querySelector('.news-content').innerHTML = haber.icerik;
+        }
+    });
+    </script>
+</body>
+
+</html> 

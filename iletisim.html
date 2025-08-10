@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>İletişim - Milas Kent Konseyi</title>
+    <link rel="stylesheet" href="css/bootstrap.min.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css" rel="stylesheet">
+    <style>
+        /* Navbar stil ayarları */
+        .navbar {
+            border-radius: 25px;
+            padding: 10px 20px;
+            margin: 20px;
+            transition: background-color 0.3s, opacity 0.3s;
+            background-color: rgba(25, 135, 84, 0.75);
+            z-index: 1030;
+        }
+
+        .navbar-nav .nav-link {
+            color: #fff;
+        }
+
+        .navbar-nav .nav-link:hover {
+            color: #ffd700;
+        }
+
+        .navbar-brand {
+            display: flex;
+            align-items: center;
+        }
+
+        .navbar-nav {
+            flex-grow: 1;
+            justify-content: center;
+        }
+
+        .navbar-text-2 {
+            font-size: 24px;
+            font-weight: bold;
+            color: #fff;
+        }
+
+        body {
+            padding-top: 100px;
+        }
+
+        .contact-info-box {
+            padding: 2rem;
+            background: #f8f9fa;
+            border-radius: 10px;
+            margin-bottom: 2rem;
+        }
+        
+        .contact-icon {
+            font-size: 2rem;
+            color: #198754;
+            margin-bottom: 1rem;
+        }
+        
+        .map-container {
+            position: relative;
+            overflow: hidden;
+            padding-bottom: 400px;
+            border-radius: 10px;
+            box-shadow: 0 0 15px rgba(0,0,0,0.1);
+        }
+        
+        .map-container iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border: 0;
+        }
+
+        .form-control:focus {
+            border-color: #198754;
+            box-shadow: 0 0 0 0.25rem rgba(25, 135, 84, 0.25);
+        }
+
+        /* Dropdown menü için ek stil ayarları */
+        .dropdown-menu {
+            background-color: white;
+            border: none;
+            box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.15);
+        }
+
+        .dropdown-item {
+            color: #198754;
+            padding: 0.5rem 1rem;
+        }
+
+        .dropdown-item:hover {
+            background-color: #e9ecef;
+            color: #198754;
+        }
+
+        /* Dropdown menünün z-index değerini navbar'dan daha yüksek yapın */
+        .dropdown-menu {
+            z-index: 1031;
+        }
+    </style>
+</head>
+
+<body>
+    <nav class="navbar navbar-expand-lg fixed-top mb-5">
+        <div class="container-fluid justify-content-center">
+            <!-- Logo -->
+            <a class="navbar-brand" href="index.html">
+                <img src="img/kentkonsey_logo1.png" alt="Bootstrap" width="100" height="80">
+            </a>
+            <span class="navbar-text-2">Milas Kent Konseyi</span>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+                data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false"
+                aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarSupportedContent">
+                <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                    <!-- ANASAYFA -->
+                    <li class="nav-item">
+                        <a class="nav-link" aria-current="page" href="index.html">Anasayfa</a>
+                    </li>
+                    <!-- KURUMSAL -->
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" id="dropdownKurumsal" role="button"
+                            data-bs-toggle="dropdown" aria-expanded="false">
+                            Kurumsal
+                        </a>
+                        <ul class="dropdown-menu" aria-labelledby="dropdownKurumsal">
+                            <li><a class="dropdown-item text-align-left" href="mkkbaskani.html">MKK Başkanı</a></li>
+                            <li><a class="dropdown-item border-top text-align-left" href="kentkonseyyonetmelik.html">Kent Konseyi Yönetmeliği</a></li>
+                        </ul>
+                    </li>
+                    <!-- Çalışma Grupları -->
+                    <li class="nav-item">
+                        <a class="nav-link" aria-current="page" href="calismagruplari.html">Çalışma Grupları</a>
+                    </li>
+                    <!-- Haberler -->
+                    <li class="nav-item">
+                        <a class="nav-link" aria-current="page" href="haberler.html">Haberler</a>
+                    </li>
+                    <!-- Hakkımızda -->
+                    <li class="nav-item">
+                        <a class="nav-link" aria-current="page" href="hakkimizda.html">Hakkımızda</a>
+                    </li>
+                    <!-- İletişim -->
+                    <li class="nav-item">
+                        <a class="nav-link" aria-current="page" href="iletisim.html">İletişim</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- İletişim Bölümü -->
+    <div class="container mt-5 pt-5">
+        <div class="row mb-5">
+            <div class="col-md-4">
+                <div class="contact-info-box text-center">
+                    <i class="bi bi-geo-alt-fill contact-icon"></i>
+                    <h4>Adres</h4>
+                    <p class="mb-0">Hacıilyas, Belediye Sk. No:4</p>
+                    <p>48200 Milas/Muğla</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="contact-info-box text-center">
+                    <i class="bi bi-telephone-fill contact-icon"></i>
+                    <h4>Telefon</h4>
+                    <p class="mb-0">+90 (252) XXX XX XX</p>
+                    <p>Pazartesi - Cuma: 09:00 - 17:00</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="contact-info-box text-center">
+                    <i class="bi bi-envelope-fill contact-icon"></i>
+                    <h4>E-posta</h4>
+                    <p class="mb-0">info@milaskentkonseyi.org</p>
+                    <p>Size en kısa sürede dönüş yapacağız</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-lg-6 mb-4">
+                <div class="card border-0 shadow-sm">
+                    <div class="card-body p-4">
+                        <h3 class="text-success mb-4">Bize Ulaşın</h3>
+                        <form>
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <label class="form-label"><i class="bi bi-person-fill me-2"></i>Adınız</label>
+                                    <input type="text" class="form-control" required>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label class="form-label"><i class="bi bi-person-fill me-2"></i>Soyadınız</label>
+                                    <input type="text" class="form-control" required>
+                                </div>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label"><i class="bi bi-envelope-fill me-2"></i>E-posta Adresiniz</label>
+                                <input type="email" class="form-control" required>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label"><i class="bi bi-telephone-fill me-2"></i>Telefon</label>
+                                <input type="tel" class="form-control">
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label"><i class="bi bi-chat-dots-fill me-2"></i>Konu</label>
+                                <input type="text" class="form-control" required>
+                            </div>
+                            <div class="mb-4">
+                                <label class="form-label"><i class="bi bi-pencil-fill me-2"></i>Mesajınız</label>
+                                <textarea class="form-control" rows="5" required></textarea>
+                            </div>
+                            <button type="submit" class="btn btn-success w-100">Gönder</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-lg-6">
+                <div class="map-container">
+                    <iframe 
+                        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3185.492319645759!2d27.778669776491547!3d37.31625637202755!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x14bf722f51e2b8e7%3A0x7653a877c1269771!2sMilas%20Belediyesi!5e0!3m2!1str!2str!4v1709821171599!5m2!1str!2str"
+                        allowfullscreen="" 
+                        loading="lazy" 
+                        referrerpolicy="no-referrer-when-downgrade">
+                    </iframe>
+                </div>
+                <div class="mt-4">
+                    <div class="card border-0 shadow-sm">
+                        <div class="card-body">
+                            <h5 class="text-success mb-3">Sosyal Medya</h5>
+                            <div class="d-flex gap-3">
+                                <a href="#" class="text-success fs-4"><i class="bi bi-facebook"></i></a>
+                                <a href="#" class="text-success fs-4"><i class="bi bi-twitter"></i></a>
+                                <a href="#" class="text-success fs-4"><i class="bi bi-instagram"></i></a>
+                                <a href="#" class="text-success fs-4"><i class="bi bi-youtube"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-white text-center py-4 mt-5">
+        <div class="container">
+            <p class="mb-2">© 2024 Milas Kent Konseyi. Tüm Hakları Saklıdır.</p>
+            <div class="d-flex justify-content-center">
+                <a href="#" class="text-white mx-2 text-decoration-none">Hakkımızda</a>
+                <a href="#" class="text-white mx-2 text-decoration-none">İletişim</a>
+                <a href="#" class="text-white mx-2 text-decoration-none">Gizlilik</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.8/dist/umd/popper.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+
+</html>

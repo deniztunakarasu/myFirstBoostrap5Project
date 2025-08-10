@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kent Konseyi Yönetmeliği - Milas Kent Konseyi</title>
+    <link rel="stylesheet" href="css/bootstrap.min.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css" rel="stylesheet">
+    <style>
+        /* Navbar stil ayarları */
+        .navbar {
+            border-radius: 25px;
+            padding: 10px 20px;
+            margin: 20px;
+            transition: background-color 0.3s, opacity 0.3s;
+            background-color: rgba(25, 135, 84, 0.75);
+        }
+
+        .navbar-nav .nav-link {
+            color: #fff;
+        }
+
+        .navbar-nav .nav-link:hover {
+            color: #ffd700;
+        }
+
+        .navbar-brand {
+            display: flex;
+            align-items: center;
+        }
+
+        .navbar-nav {
+            flex-grow: 1;
+            justify-content: center;
+        }
+
+        .navbar-text-2 {
+            font-size: 24px;
+            font-weight: bold;
+            color: #fff;
+        }
+
+        body {
+            padding-top: 100px;
+        }
+
+        /* Yönetmelik sayfası için özel stiller */
+        .regulation-card {
+            border: none;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+            border-radius: 15px;
+        }
+
+        .regulation-section {
+            margin-bottom: 2rem;
+        }
+
+        .regulation-title {
+            color: #198754;
+            border-bottom: 2px solid #19875433;
+            padding-bottom: 0.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .article-title {
+            color: #198754;
+            font-size: 1.2rem;
+            margin-bottom: 1rem;
+        }
+
+        .list-group-item {
+            border: none;
+            padding: 1rem;
+            margin-bottom: 0.5rem;
+            background-color: #f8f9fa;
+            border-radius: 8px;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg fixed-top mb-5">
+        <div class="container-fluid justify-content-center">
+            <!-- Logo -->
+            <a class="navbar-brand" href="index.html">
+                <img src="img/kentkonsey_logo1.png" alt="Bootstrap" width="100" height="80">
+            </a>
+            <span class="navbar-text-2 text-light">Milas Kent Konseyi</span>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent"
+                aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarSupportedContent">
+                <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                    <li class="nav-item">
+                        <a class="nav-link" aria-current="page" href="index.html">Anasayfa</a>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" id="dropdownKurumsal" role="button"
+                            data-bs-toggle="dropdown" aria-expanded="false">
+                            Kurumsal
+                        </a>
+                        <ul class="dropdown-menu" aria-labelledby="dropdownKurumsal">
+                            <li><a class="dropdown-item text-align-left" href="mkkbaskani.html">MKK Başkanı</a></li>
+                            <li><a class="dropdown-item border-top text-align-left" href="kentkonseyyonetmelik.html">Kent Konseyi Yönetmeliği</a></li>
+                        </ul>
+                    </li>
+                    <!-- Meclisler Dropdown -->
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" id="dropdownKomisyonlar" role="button"
+                            data-bs-toggle="dropdown" aria-expanded="false">
+                            Meclisler
+                        </a>
+                        <ul class="dropdown-menu" aria-labelledby="dropdownKomisyonlar">
+                            <li><a class="dropdown-item" href="#">Komisyon 1</a></li>
+                            <li><a class="dropdown-item" href="#">Komisyon 2</a></li>
+                            <li><a class="dropdown-item" href="#">Komisyon 3</a></li>
+                            <li><a class="dropdown-item" href="#">Komisyon 4</a></li>
+                            <li><a class="dropdown-item" href="#">Komisyon 5</a></li>
+                            <li><a class="dropdown-item" href="#">Komisyon 6</a></li>
+                        </ul>
+                    </li>
+                    <!-- Çalışma Grupları -->
+                    <li class="nav-item">
+                        <a class="nav-link" aria-current="page" href="calismagruplari.html">Çalışma Grupları</a>
+                    </li>
+                    <!-- Haberler -->
+                    <li class="nav-item">
+                        <a class="nav-link" aria-current="page" href="haberler.html">Haberler</a>
+                    </li>
+                    <!-- Hakkımızda -->
+                    <li class="nav-item">
+                        <a class="nav-link" aria-current="page" href="hakkimizda.html">Hakkımızda</a>
+                    </li>
+                    <!-- İletişim -->
+                    <li class="nav-item">
+                        <a class="nav-link" aria-current="page" href="iletisim.html">İletişim</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Yönetmelik İçeriği -->
+    <div class="container mt-5">
+        <div class="row justify-content-center">
+            <div class="col-lg-10">
+                <div class="card regulation-card">
+                    <div class="card-body p-5">
+                        <h2 class="text-success mb-4">Kent Konseyi Yönetmeliği</h2>
+                        
+                        <div class="alert alert-success mb-4">
+                            <i class="bi bi-info-circle-fill me-2"></i>
+                            Bu yönetmelik, 03/07/2005 tarihli ve 5393 sayılı Belediye Kanununun 76'ncı maddesine dayanılarak hazırlanmıştır.
+                        </div>
+
+                        <!-- Birinci Bölüm -->
+                        <div class="regulation-section">
+                            <h3 class="regulation-title">Birinci Bölüm - Amaç, Kapsam, Dayanak ve Tanımlar</h3>
+                            
+                            <h4 class="article-title">Amaç</h4>
+                            <p>MADDE 1 – Bu Yönetmeliğin amacı; kent yaşamında, kent vizyonunun ve hemşehrilik bilincinin geliştirilmesi, kentin hak ve hukukunun korunması, sürdürülebilir kalkınma, çevreye duyarlılık, sosyal yardımlaşma ve dayanışma, saydamlık, hesap sorma ve hesap verme, katılım, yönetişim ve yerinden yönetim ilkelerini hayata geçirmeye çalışan kent konseylerinin çalışma usul ve esaslarını düzenlemektir.</p>
+
+                            <h4 class="article-title">Kapsam</h4>
+                            <p>MADDE 2 – Bu Yönetmelik; kent konseylerinin oluşumunu, yönetim ilkelerini, organlarını, görev ve yetkileri ile çalışma usul ve esaslarını kapsar.</p>
+
+                            <h4 class="article-title">Tanımlar</h4>
+                            <p>MADDE 3 – Bu Yönetmelikte geçen;</p>
+                            <div class="list-group">
+                                <div class="list-group-item">a) Belediye: Kent konseyi oluşumunu sağlayan belediyeyi,</div>
+                                <div class="list-group-item">b) Kent Konseyi: Merkezi yönetimin, yerel yönetimin, kamu kurumu niteliğindeki meslek kuruluşlarının ve sivil toplumun ortaklık anlayışıyla, hemşehrilik hukuku çerçevesinde buluştuğu ortak yapıyı,</div>
+                                <div class="list-group-item">c) Meclisler ve çalışma grupları: Kadın ve gençlik meclisleri başta olmak üzere kent konseyinin görev alanlarında, yönetişim anlayışına dayalı ve sürdürülebilir kalkınma içinde çeşitli toplum kesimlerinin kent yönetimine katkıda bulunmalarını sağlamak amacıyla oluşturulan meclisleri ve çalışma gruplarını ifade eder.</div>
+                            </div>
+                        </div>
+
+                        <!-- İkinci Bölüm -->
+                        <div class="regulation-section">
+                            <h3 class="regulation-title">İkinci Bölüm - Kent Konseyinin Görevleri</h3>
+                            
+                            <h4 class="article-title">Kent Konseyinin Görevleri</h4>
+                            <p>MADDE 6 – Kent konseyinin görevleri:</p>
+                            <div class="list-group">
+                                <div class="list-group-item">a) Yerel düzeyde demokratik katılımın yaygınlaştırılmasını, hemşehrilik hukuku ve ortak yaşam bilincinin geliştirilmesini sağlamak,</div>
+                                <div class="list-group-item">b) Kentin hak ve hukukunun korunmasına, sürdürülebilir kalkınma ilkelerine dayalı kentin gelişmesine ve çevresel değerlerin korunmasına çalışmak,</div>
+                                <div class="list-group-item">c) Kentin kimliğine ilişkin tarihi, kültürel, doğal ve benzeri değerlere sahip çıkmak ve geliştirmek,</div>
+                                <div class="list-group-item">d) Kent kaynaklarının etkili, verimli ve adil kullanımına katkıda bulunmak,</div>
+                                <div class="list-group-item">e) Sürdürülebilir kalkınma anlayışına dayalı kentin yaşam kalitesini geliştiren çözümler üretmek.</div>
+                            </div>
+                        </div>
+
+                        <div class="alert alert-light border mt-5">
+                            <small class="text-muted">
+                                <i class="bi bi-file-text me-2"></i>
+                                Bu metin, 8/10/2006 tarihli ve 26313 sayılı Resmî Gazete'de yayımlanan Kent Konseyi Yönetmeliği'nden derlenmiştir.
+                            </small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-white text-center py-4 mt-5">
+        <div class="container">
+            <p class="mb-2">© 2024 Milas Kent Konseyi. Tüm Hakları Saklıdır.</p>
+            <div class="d-flex justify-content-center">
+                <a href="#" class="text-white mx-2 text-decoration-none">Hakkımızda</a>
+                <a href="#" class="text-white mx-2 text-decoration-none">İletişim</a>
+                <a href="#" class="text-white mx-2 text-decoration-none">Gizlilik</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.8/dist/umd/popper.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+
+</html>

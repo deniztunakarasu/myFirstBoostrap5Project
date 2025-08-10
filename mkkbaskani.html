@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <link rel="stylesheet" href="css/bootstrap.min.css">
+    <link rel="canonical" href="https://getbootstrap.com/docs/5.3/examples/dropdowns/">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <style>
+        /* Navbar stil ayarları */
+        .navbar {
+            border-radius: 25px;
+            /* Oval görünüm için köşe yuvarlama */
+            padding: 10px 20px;
+            /* İçerik için boşluk */
+            margin: 20px;
+            /* Üstten boşluk */
+            transition: background-color 0.3s, opacity 0.3s;
+            /* Smooth transition */
+            background-color: rgba(25, 135, 84, 0);
+            /* Initial transparent */
+
+        }
+
+        .navbar.scrolled {
+            background-color: rgba(25, 135, 84, 0.75);
+            /* Background color after scroll */
+            opacity: 1;
+            /* Full opacity */
+        }
+
+        .navbar-nav .nav-link {
+            color: #fff;
+            /* Yazı rengi */
+        }
+
+        .navbar-nav .nav-link:hover {
+            color: #ffd700;
+            /* Hover rengi */
+        }
+
+        body {
+            padding-top: 100px;
+            /* Adjust based on navbar height */
+        }
+
+        .content {
+            height: 2000px;
+            /* Just for demonstration, to enable scrolling */
+            background: linear-gradient(to bottom, #f8f9fa, #e9ecef);
+        }
+    </style>
+
+    <style>
+        /* Navbar arka plan rengi ve opaklık ayarları */
+        /* Navbar arka plan rengi ve opaklık ayarları */
+        .navbar {
+            background-color: rgba(25, 135, 84, 0.75);
+            /* Yeşil renk ve %75 opaklık */
+        }
+
+        .navbar-nav .nav-link {
+            color: #fff;
+            /* Yazı rengi */
+        }
+
+        .navbar-nav .nav-link:hover {
+            color: #ffd700;
+            /* Hover rengi */
+        }
+
+        .navbar-brand {
+            display: flex;
+            align-items: center;
+            /* Dikey ortalama */
+        }
+
+        .navbar-nav {
+            flex-grow: 1;
+            /* Navbar içindeki öğelerin ortalanmasını sağlar */
+            justify-content: center;
+            /* Yatay ortalama */
+        }
+
+        /* Sayfa içeriği için üstten boşluk */
+        body {
+            padding-top: 100px;
+            /* Navbar yüksekliğine göre ayarlayın */
+        }
+    </style>
+
+
+    <!--Carousel Slider Buton Dengeleme-->
+    <style>
+        .carousel-control-prev,
+        .carousel-control-next {
+            width: 40px;
+            /* Buton genişliği */
+            height: 40px;
+            /* Buton yüksekliği */
+            background-color: rgba(0, 0, 0, 0.5);
+            /* Buton arka plan rengi */
+            border-radius: 50%;
+            /* Oval şekil */
+            position: absolute;
+            /* Butonları yerleştirmek için */
+            top: 50%;
+            /* Yükseklik olarak ortala */
+            transform: translateY(-50%);
+            /* Tam ortalamak için */
+            z-index: 1;
+            /* Üst sırada olmasını sağla */
+
+
+        }
+
+        .carousel-control-prev {
+            left: 10px;
+            /* Sol butonun konumu */
+        }
+
+        .carousel-control-next {
+            right: 10px;
+            /* Sağ butonun konumu */
+        }
+
+        .carousel-control-prev-icon,
+        .carousel-control-next-icon {
+            background-color: #fff;
+            /* Buton simgesi rengi */
+            width: 20px;
+            /* Simge genişliği */
+            height: 20px;
+            /* Simge yüksekliği */
+        }
+
+        .carousel-control-prev:hover,
+        .carousel-control-next:hover {
+            background-color: rgba(0, 0, 0, 0.7);
+            /* Hover durumu */
+        }
+
+        /* <!-- Kent Konseyi Yöneticileri Mesajı--> */
+
+        .card-img-top {
+            height: 200px;
+            /* İstediğiniz yükseklik */
+            width: 100%;
+            /* Genişliği %100 yaparak kartın genişliğine uydurur */
+            object-fit: cover;
+            /* Görselin orantılı bir şekilde kesilmesini sağlar */
+        }
+
+        .navbar-text-2 {
+            font-size: 24px;
+            /* Yazının boyutunu büyütüyoruz */
+            font-weight: bold;
+            /* Yazıyı kalın yapıyoruz */
+        }
+    </style>
+
+    <style>
+        .about-section {
+            background-color: #f8f9fa;
+            padding: 50px 0;
+        }
+
+        .profile-img {
+            border-radius: 50%;
+            max-width: 200px;
+        }
+
+        .info-section {
+            margin-top: 30px;
+        }
+    </style>
+
+    <style>
+        .hover-opacity:hover {
+            opacity: 0.7;
+            transition: opacity 0.3s ease;
+        }
+        
+        .card {
+            transition: transform 0.3s ease;
+        }
+        
+        .card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .object-fit-cover {
+            object-fit: cover;
+        }
+    </style>
+
+    <style>
+        .social-icons {
+            display: flex;
+            justify-content: start;
+            gap: 2.5rem;  /* Boşluğu biraz artırdık */
+            padding: 0.5rem 0; /* Padding'i azalttık */
+        }
+        
+        .social-icons a {
+            padding: 0.7rem; /* Padding'i artırdık */
+            border-radius: 50%;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .social-icons a:hover {
+            background-color: rgba(25, 135, 84, 0.1);
+            transform: translateY(-3px);
+        }
+        
+        .profile-image-container {
+            aspect-ratio: 1/1;
+            width: 100%;
+            height: 100%;  /* Container'ın tüm yüksekliğini kaplasın */
+            padding: 0;    /* Padding'i kaldırdık */
+            margin: 0;     /* Margin'i kaldırdık */
+        }
+        
+        .profile-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 10px 0 0 10px; /* Sadece sol köşeleri yuvarla */
+            box-shadow: none; /* Gölgeyi kaldırdık */
+        }
+
+        .col-md-4 {
+            padding: 0; /* Kolon padding'ini kaldır */
+        }
+    </style>
+
+</head>
+
+<body>
+    <!------------------------------ N A V B A R ---------------------------------------------------------- -->
+    <nav class="navbar navbar-expand-lg fixed-top mb-5">
+        <div class="container-fluid justify-content-center">
+            <!-- Logo -->
+            <a class="navbar-brand" href="index.html">
+                <img src="img/kentkonsey_logo1.png" alt="Bootstrap" width="100" height="80">
+            </a>
+            <span class="navbar-text-2 text-light">Milas Kent Konseyi</span>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+                data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false"
+                aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarSupportedContent">
+                <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                    <li class="nav-item">
+                        <a class="nav-link" aria-current="page" href="index.html">Anasayfa</a>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" id="dropdownKurumsal" role="button"
+                            data-bs-toggle="dropdown" aria-expanded="false">
+                            Kurumsal
+                        </a>
+                        <ul class="dropdown-menu" aria-labelledby="dropdownKurumsal">
+                            <li><a class="dropdown-item text-align-left" href="mkkbaskani.html">MKK Başkanı</a></li>
+                            <li><a class="dropdown-item border-top text-align-left" href="kentkonseyyonetmelik.html">Kent Konseyi Yönetmeliği</a></li>
+                        </ul>
+                    </li>
+                    <!-- Meclisler Dropdown -->
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" id="dropdownKomisyonlar" role="button"
+                            data-bs-toggle="dropdown" aria-expanded="false">
+                            Meclisler
+                        </a>
+                        <ul class="dropdown-menu" aria-labelledby="dropdownKomisyonlar">
+                            <li><a class="dropdown-item" href="#">Komisyon 1</a></li>
+                            <li><a class="dropdown-item" href="#">Komisyon 2</a></li>
+                            <li><a class="dropdown-item" href="#">Komisyon 3</a></li>
+                            <li><a class="dropdown-item" href="#">Komisyon 4</a></li>
+                            <li><a class="dropdown-item" href="#">Komisyon 5</a></li>
+                            <li><a class="dropdown-item" href="#">Komisyon 6</a></li>
+                        </ul>
+                    </li>
+                    <!-- Çalışma Grupları -->
+                    <li class="nav-item">
+                        <a class="nav-link" aria-current="page" href="calismagruplari.html">Çalışma Grupları</a>
+                    </li>
+                    <!-- Haberler -->
+                    <li class="nav-item">
+                        <a class="nav-link" aria-current="page" href="haberler.html">Haberler</a>
+                    </li>
+
+                    <!-- Hakkımızda -->
+                    <li class="nav-item">
+                        <a class="nav-link" aria-current="page" href="hakkimizda.html">Hakkımızda</a>
+                    </li>
+
+                    <!-- İletişim -->
+                    <li class="nav-item">
+                        <a class="nav-link" aria-current="page" href="iletisim.html">İletişim</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="main-content">
+        <div class="container mt-5 pt-3">
+            <div class="row justify-content-center">
+                <div class="col-md-10">
+                    <div class="card border-0 shadow-lg">
+                        <div class="row g-0">
+                            <div class="col-md-4">
+                                <div class="profile-image-container">
+                                    <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a" 
+                                         class="profile-image"
+                                         alt="MKK Başkanı">
+                                </div>
+                            </div>
+                            <div class="col-md-8">
+                                <div class="card-body p-4">
+                                    <h2 class="card-title fw-bold text-success mb-1">Ahmet Yılmaz</h2>
+                                    <h5 class="text-muted mb-4">Milas Kent Konseyi Başkanı</h5>
+                                    
+                                    <div class="mt-3">
+                                        <p class="card-text mb-3">
+                                            <i class="bi bi-envelope-fill text-success me-2"></i>
+                                            <strong>E-posta:</strong> baskan@milaskentkonseyi.org
+                                        </p>
+                                        <p class="card-text mb-3">
+                                            <i class="bi bi-telephone-fill text-success me-2"></i>
+                                            <strong>Telefon:</strong> +90 (252) XXX XX XX
+                                        </p>
+                                        <p class="card-text mb-4">
+                                            <i class="bi bi-geo-alt-fill text-success me-2"></i>
+                                            <strong>Adres:</strong> Milas Kent Konseyi, Milas/Muğla
+                                        </p>
+                                    </div>
+
+                                    <div class="mt-4">
+                                        <h5 class="mb-3 text-success">Özgeçmiş</h5>
+                                        <p class="card-text">
+                                            Sayın Ahmet Yılmaz, 2023 yılından bu yana Milas Kent Konseyi Başkanlığı görevini 
+                                            yürütmektedir. Kent konseyinin gelişimi ve Milas'ın sürdürülebilir kalkınması için 
+                                            önemli projelere öncülük etmektedir.
+                                        </p>
+                                    </div>
+
+                                    <div class="mt-4">
+                                        <h5 class="mb-2 text-success">Sosyal Medya</h5>
+                                        <div class="social-icons">
+                                            <a href="#" class="text-success fs-2">
+                                                <i class="bi bi-twitter"></i>
+                                            </a>
+                                            <a href="#" class="text-success fs-2">
+                                                <i class="bi bi-linkedin"></i>
+                                            </a>
+                                            <a href="#" class="text-success fs-2">
+                                                <i class="bi bi-facebook"></i>
+                                            </a>
+                                            <a href="#" class="text-success fs-2">
+                                                <i class="bi bi-instagram"></i>
+                                            </a>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!------------------------------ F O O T E R ---------------------------------------------------------- -->
+    <style>
+        body {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .main-content {
+            flex: 1;
+        }
+        
+        footer {
+            margin-top: auto;
+        }
+    </style>
+    <footer class="bg-dark text-white text-center py-4">
+        <div class="container">
+            <p class="mb-2">© 2025 Milas Kent Konseyi. Tüm Hakları Saklıdır.</p>
+            <div class="d-flex justify-content-center">
+                <a href="#" class="text-white mx-2 text-decoration-none">Hakkımızda</a>
+                <a href="#" class="text-white mx-2 text-decoration-none">İletişim</a>
+                <a href="#" class="text-white mx-2 text-decoration-none">Gizlilik</a>
+            </div>
+        </div>
+    </footer>
+
+
+
+
+    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.8/dist/umd/popper.min.js"
+        integrity="sha384-I7E8VVD/ismYTF4hNIPjVp/Zjvgyol6VFvRkX/vR+Vc4jQkC+hVqc2pM8ODewa9r"
+        crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.min.js"
+        integrity="sha384-0pUGZvbkm6XF6gxjEnlmuGrJXVbNuzT9qBBavbLwCsOGabYfZo0T0to5eqruptLy"
+        crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz"
+        crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+
+</html>
